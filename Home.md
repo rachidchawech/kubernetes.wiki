@@ -9,6 +9,7 @@ Monitoring is a crucial feature for any successful company in a disputed market.
 Prometheus periodically pulls (or "scrapes") metrics in a [text-based format] from targets over HTTP and stores the collected data in a local time series database. A target can either be an application that directly tracks and exposes Prometheus metrics about itself, or it could be an intermediary piece of software (a so-called "exporter") that translates metrics from an existing system (like a MySQL server) into the Prometheus metrics exposition format. The Prometheus server then makes the collected data available for queries, either via its built-in web UI, using dashboarding tools such as [Grafana], or by direct use of its [HTTP API]. 
  
 ## Prometheus architecture
+![image](https://user-images.githubusercontent.com/47626619/183673993-fea08a7b-16e6-48af-af78-a77d966fe4c4.png)
 
 The Prometheus server is where the data is stored, with many nodes to scale the influx of data “received.” Applications don’t send data to Prometheus; it is Prometheus that pulls data from the monitored systems. Of course, not all apps are well suited for a pull scheme, so it is possible to create a push gateway to serve as an intermediate service. The push service can also be used for a short-lived process like a serverless application, which is created and destroyed too fast to be discovered by the server without having its data pushed.   
 
